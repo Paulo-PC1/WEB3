@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://ENDERECO-DA-SUA-API.onrender.com/:path*"
+      "destination": "https://ifitness-api-paulo.onrender.com/:path*"
     },
     {
       "source": "/(.*)",
