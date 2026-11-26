@@ -7,10 +7,11 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeng/themes/aura';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { JwtHelperService, JwtModule } from '@auth0/angular-jwt';
+import { JWT_OPTIONS, JwtHelperService, JwtModule } from '@auth0/angular-jwt';
 import { IfitnessHttpInterceptor } from './security/ifitness-http-interceptor';
 import { DatePipe } from '@angular/common';
 import { definePreset } from '@primeng/themes';
+
 
 const IfitnessPreset = definePreset(Aura, {
   semantic: {
@@ -30,36 +31,21 @@ const IfitnessPreset = definePreset(Aura, {
   }
 });
 
-export function tokenGetter(): any {
-  return localStorage.getItem('token');
-}
-
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideHttpClient(
-      withInterceptorsFromDi() // Importante para que os interceptores do JwtModule funcionem
+      withInterceptorsFromDi() // Importante para que o IfitnessHttpInterceptor funcione
     ),
     provideRouter(routes),
-    importProvidersFrom(
-      JwtModule.forRoot({
-        config: {
-          tokenGetter: tokenGetter,
-          allowedDomains: ['localhost:8080'],
-          disallowedRoutes: [
-            'http://localhost:8080/auth/login',
-            'http://localhost:8080/auth/refresh',
-            'http://localhost:8080/auth/logout',
-            'http://localhost:8080/users'
-          ]
-        }
-      })
-    ),
+    // O JwtHelperService só é usado para ler o conteúdo e a validade do token.
+    // Quem envia o token nas requisições é o nosso IfitnessHttpInterceptor.
+    { provide: JWT_OPTIONS, useValue: {} },
     JwtHelperService,
     provideAnimationsAsync(),
     providePrimeNG({
       theme: {
-        preset:  IfitnessPreset,
+        preset: IfitnessPreset,
         options: {
           darkModeSelector: false // mantém o tema claro, como no Bootstrap
         }

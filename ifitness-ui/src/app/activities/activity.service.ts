@@ -7,6 +7,8 @@ import moment from 'moment';
 
 import { AuthService } from '../security/auth.service';
 import { Activity, ActivityStatistics } from '../core/model';
+import { environment } from '../../environments/environment';
+
 
 export class ActivityFilter {
   user?: any;
@@ -24,7 +26,7 @@ export class ActivityFilter {
 })
 export class ActivityService {
 
-  activitiesUrl = 'http://localhost:8080/activities';
+  activitiesUrl = `${environment.apiUrl}/activities`;
 
   email: any;
 

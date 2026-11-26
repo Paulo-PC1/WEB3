@@ -2,15 +2,16 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  oauthTokenUrl = 'http://localhost:8080/auth/login';
-  refreshTokenUrl = 'http://localhost:8080/auth/refresh';
-  logoutUrl = 'http://localhost:8080/auth/logout';
+  oauthTokenUrl = `${environment.apiUrl}/auth/login`;
+  refreshTokenUrl = `${environment.apiUrl}/auth/refresh`;
+  logoutUrl = `${environment.apiUrl}/auth/logout`;
   jwtPayload: any;
 
   constructor(
